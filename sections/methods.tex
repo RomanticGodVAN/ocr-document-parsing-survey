@@ -1,0 +1,76 @@
+\section{Methodological Progress in the Past Five Years}
+\label{sec:methods}
+
+This section traces the evolution of OCR and document parsing methods over the past five years, highlighting key architectural innovations and representative works.
+
+\subsection{From CNN-RNN to Transformer-Based Recognition}
+
+The text recognition paradigm has shifted dramatically from CNN-RNN architectures to pure transformer-based models.
+
+\textbf{Classical Approaches (Pre-2021):} The CRNN (Convolutional Recurrent Neural Network) architecture, combining CNN feature extraction with RNN sequence modeling and CTC (Connectionist Temporal Classification) decoding, dominated scene text recognition for years. The TRBA (Two-Attention CRNN) and subsequent improvements incorporated attention mechanisms to handle irregular text.
+
+\textbf{Transformer Transition (2021-2022):} The introduction of TrOCR~\cite{li2021trocr} marked a milestone by applying Transformers to OCR. TrOCR combines a ViT-style encoder with a Transformer decoder, pre-trained on large-scale synthetic data and fine-tuned on downstream tasks. Experimental results demonstrated superior performance on both printed and handwritten text recognition.
+
+\textbf{Decoder-Only OCR (2023-2024):} DTrOCR~\cite{fujitake2024dtroc} introduced a decoder-only Transformer architecture that outperformed previous state-of-the-art methods by large margins in recognizing printed, handwritten, and scene text. This approach simplified the architecture while improving accuracy.
+
+Recent comprehensive surveys on Transformer-based text recognition provide detailed analysis of these developments~\cite{islam2025transformers}.
+
+\subsection{Self-Supervised Document Transformers}
+
+The emergence of self-supervised pre-trained models for documents has been transformative.
+
+\textbf{DiT (2022):} Microsoft Research Asia introduced DiT (Document Image Transformer)~\cite{li2022dit}, a self-supervised pre-trained model using the Masked Image Modeling (MIM) objective. DiT adapts the Vision Transformer (ViT) architecture for document images through large-scale pre-training on 42 million unlabeled document images. When fine-tuned on downstream tasks including document layout analysis, text recognition, and document classification, DiT achieved state-of-the-art results across multiple benchmarks.
+
+The key innovation of DiT is demonstrating that document-specific pre-training substantially outperforms general image pre-training for document tasks. This insight has driven the development of numerous subsequent document-specific foundation models.
+
+\textbf{LayoutLM Series:} Microsoft's LayoutLM series evolved through multiple iterations. LayoutLMv3~\cite{xu2022layoutlmv3} introduced multi-modal pre-training with both text and layout information, achieving strong performance on document understanding tasks. The series demonstrated the value of jointly modeling visual and textual features for document AI.
+
+\textbf{DocFormer:} DocFormer~\cite{devaraj2022docformer} introduced a multi-modal transformer that processes document images through concurrent spatial and semantic streams, enabling effective reasoning across text and visual modalities.
+
+\subsection{OCR-Free Document Understanding}
+
+A paradigm shift occurred with the introduction of OCR-free document understanding models.
+
+\textbf{Donut (2022):} Kim et al. introduced Donut (Document Understanding Transformer)~\cite{kim2022donut}, pioneering the OCR-free approach. Donut directly processes raw document images without explicit OCR, generating outputs through a sequence-to-sequence Transformer. The model is trained with a pretrain-finetune paradigm, where pre-training uses synthetic documents with OCR-generated annotations, followed by fine-tuning on downstream tasks.
+
+Donut demonstrated that explicit OCR is not necessary for document understanding, achieving competitive performance on tasks including document classification, form understanding, and visual question answering. This work inspired numerous follow-up studies exploring OCR-free architectures.
+
+\textbf{DocTR and Subsequent Work:} DocTR (Document Text Recognition) maintained the traditional detection+recognition pipeline but improved both components with modern architectures. While not OCR-free, these works optimized the pipeline approach to near saturation on standard benchmarks.
+
+\subsection{Recent Advances (2024-2026)}
+
+The most recent period has seen the emergence of highly capable document understanding models.
+
+\textbf{PaddleOCR-VL (2025):} Baidu's PaddleOCR-VL combines NaViT-style dynamic resolution encoding with ERNIE language models, achieving state-of-the-art performance on OmniDocBench with only 0.9 billion parameters. The model supports 109 languages and excels at text recognition, formula recognition, table understanding, and reading order prediction.
+
+\textbf{GLM-OCR (2026):}Zhipu AI's GLM-OCR achieves 94.6 on OmniDocBench v1.5, the highest score at the time of writing. With only 0.9B parameters, the model demonstrates that compact models can achieve remarkable accuracy through proper training methodologies.
+
+\textbf{DeepSeek-OCR (2025):} DeepSeek-OCR explores novel vision-to-text compression techniques, achieving 7-20x token reduction while maintaining accuracy. The model demonstrates that effective visual tokenization can significantly improve efficiency for long document processing.
+
+\textbf{FireRed-OCR (2026):} Rednote HiLab's FireRed-OCR framework converts general vision-language models into document parsing experts through systematic training, achieving competitive performance with only 2 billion parameters.
+
+\begin{table}[htbp]
+\centering
+\caption{Representative Document Understanding Models (2021-2026)}
+\resizebox{\linewidth}{!}{
+\begin{tabular}{lcccccc}
+\toprule
+Model & Year & Architecture & Params & Key Feature & Benchmark Score & Organization\\
+\midrule
+DiT-Base & 2022 & ViT+MIM & 86M & Self-supervised pre-training & SOTA on multiple & Microsoft\\
+Donut-Base & 2022 & Encoder-Decoder & - & OCR-free paradigm & SOTA on DocVQA & Naver\\
+TrOCR-Large & 2021 & Transformer & - & OCR with Transformer & SOTA on HME100K & Microsoft\\
+LayoutLMv3 & 2022 & Multi-modal & 133M & Unified pre-training & SOTA on FUNSD & Microsoft\\
+PaddleOCR-VL & 2025 & NaViT+ERNIE & 0.9B & Lightweight, 109 languages & 92.6 (OmniDoc) & Baidu\\
+GLM-OCR & 2026 & Multi-modal & 0.9B & Compact high-performance & 94.6 (OmniDoc) & Zhipu AI\\
+DeepSeek-OCR & 2025 & VLM & 3B & Vision-text compression & 91.09 (OmniDoc) & DeepSeek\\
+FireRed-OCR & 2026 & VLM & 2B & Transfer learning & Competitive & Rednote HiLab\\
+\bottomrule
+\end{tabular}
+}
+\label{tab:model_comparison}
+\end{table}
+
+This period has also seen significant advances in specific sub-tasks. Table structure recognition has progressed with methods like VGL-NET and Visual-Alignment Sequential Coordinate Modeling (TCM)~\cite{huang2023improving}. Form understanding has benefited from self-supervised pre-training and structured prediction approaches. Key information extraction has moved toward end-to-end models that jointly detect and classify information fields.
+
+\endinput

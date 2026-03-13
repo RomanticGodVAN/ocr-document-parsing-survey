@@ -1,0 +1,75 @@
+\section{Taxonomy of OCR and Document Parsing Research}
+\label{sec:taxonomy}
+
+We propose a hierarchical taxonomy that organizes the diverse landscape of OCR and document parsing research along multiple dimensions: task type, model architecture, language coverage, processing paradigm, and modality.
+
+\begin{figure}[htbp]
+\centering
+%\includegraphics[width=\linewidth]{figs/taxonomy.pdf}
+\fbox{\parbox{0.9\linewidth}{\centering \textbf{Figure 1: Taxonomy of OCR and Document Parsing Research.} 
+The field can be organized along five primary dimensions: (1) Task Type, covering text recognition, layout analysis, semantic extraction, and end-to-end understanding; (2) Model Architecture, ranging from CNN/RNN pipelines to Transformers and multimodal foundation models; (3) Language Coverage, including monolingual, multilingual, and cross-lingual approaches; (4) Processing Paradigm, distinguishing between traditional staged pipelines and end-to-end systems; and (5) Modality, encompassing text-only, visual-textual, and full multimodal inputs.}}
+\label{fig:taxonomy}
+\end{figure}
+
+\subsection{Taxonomy by Task Type}
+
+The first dimension categorizes research by the specific task being addressed:
+
+\begin{enumerate}
+    \item \textbf{Text Recognition}: Converting images of text into machine-readable text. This includes scene text recognition (STR) for text in natural scenes, handwritten text recognition (HWR) for handwritten content, and printed text OCR for machine-generated text.
+    
+    \item \textbf{Layout Analysis}: Identifying and classifying regions within document images, including text blocks, images, tables, and geometric structures. This encompasses both detection (localizing elements) and classification (determining element types).
+    
+    \item \textbf{Semantic Element Extraction}: Extracting specific types of content from documents, including:
+    \begin{itemize}
+        \item \textbf{Table Recognition}: Detecting tables and extracting their structure (rows, columns, cells, spanning cells).
+        \item \textbf{Formula Recognition}: Converting mathematical expressions in images to LaTeX or other machine-readable formats.
+        \item \textbf{Key Information Extraction}: Identifying and extracting specific fields from forms, invoices, receipts, and other structured documents.
+    \end{itemize}
+    
+    \item \textbf{End-to-End Document Understanding}: Unified models that process entire documents to produce structured outputs or answer questions, without explicit decomposition into sub-tasks.
+\end{enumerate}
+
+\subsection{Taxonomy by Model Architecture}
+
+The second dimension classifies methods by their underlying architectural paradigm:
+
+\begin{enumerate}
+    \item \textbf{CNN/RNN Pipeline Methods}: Traditional approaches using convolutional neural networks for feature extraction and recurrent neural networks (or attention mechanisms) for sequence modeling. These include the CRNN architecture and its variants.
+    
+    \item \textbf{Transformer-Based Methods}: Approaches leveraging self-attention mechanisms, including vision transformers adapted for document images and sequence-to-sequence transformers for text generation.
+    
+    \item \textbf{Self-Supervised Document Models}: Pre-trained transformers (e.g., DiT) trained with self-supervised objectives on large document corpora.
+    
+    \item \textbf{Multimodal Foundation Models}: Large vision-language models that combine visual encoders with large language models, enabling zero-shot and few-shot adaptation to document tasks.
+    
+    \item \textbf{Agent-Based Systems}: Systems that decompose document understanding into sub-tasks and use LLMs as agents to orchestrate specialized tools.
+\end{enumerate}
+
+\subsection{Taxonomy by Language Coverage}
+
+Research varies significantly in its language coverage:
+
+\begin{enumerate}
+    \item \textbf{Monolingual}: Methods designed for a single language, typically English.
+    
+    \item \textbf{Multilingual}: Methods supporting multiple languages, either through language-specific components or universal representations.
+    
+    \item \textbf{Cross-Lingual}: Approaches that enable transfer learning across languages, particularly valuable for low-resource languages.
+\end{enumerate}
+
+\subsection{Taxonomy by Processing Paradigm}
+
+The processing approach fundamentally shapes system design:
+
+\begin{enumerate}
+    \item \textbf{Traditional Pipeline}: Sequential stages of detection, recognition, and structure parsing, where each stage is optimized independently.
+    
+    \item \textbf{End-to-End Joint}: Models that jointly optimize multiple stages or directly produce outputs from raw images.
+    
+    \item \textbf{OCR-Free}: Paradigms (exemplified by Donut) that bypass explicit OCR and directly generate outputs from document images.
+\end{enumerate}
+
+This taxonomy provides a framework for understanding the relationships between different research directions and for identifying gaps in the current landscape.
+
+\endinput

@@ -1,0 +1,74 @@
+\section{Challenges and Limitations}
+\label{sec:challenges}
+
+Despite significant progress, OCR and document parsing face numerous challenges. This section discusses the most pressing issues.
+
+\subsection{Multilingual and Low-Resource Language Challenges}
+
+While English document understanding has reached high accuracy, other languages remain challenging.
+
+\textbf{Data Scarcity:} Many languages lack large-scale annotated document datasets. This affects training and evaluation, particularly for non-Latin scripts (Arabic, Chinese, Devanagari, etc.).
+
+\textbf{Script Diversity:} Different writing systems require specialized processing. Methods effective for Latin scripts may not transfer to other scripts due to character set differences, right-to-left layouts (Arabic, Hebrew), or vertical writing (Chinese, Japanese).
+
+\textbf{Code-Mixed Documents:} Real-world documents often mix multiple languages, requiring models to handle code-switching gracefully.
+
+\textbf{Transfer Learning:} Cross-lingual transfer remains challenging. Pre-trained models on English documents may not transfer effectively to other languages without additional training.
+
+\subsection{Layout Diversity and Complex Documents}
+
+Documents exhibit enormous layout variation that challenges existing methods.
+
+\textbf{Diverse Structures:} Documents range from simple single-column layouts to complex multi-column formats, newspapers with irregular arrangements, and integrated documents with mixed content types.
+
+\textbf{Non-Standard Documents:} Forms, receipts, invoices, and other business documents often have non-standard layouts. Methods trained on academic papers or books may fail on these documents.
+
+\textbf{Visual Challenges:} Real-world documents suffer from: aging paper, faded ink, coffee stains, folding creases, photographs with shadows, and smartphone captures with perspective distortion.
+
+\textbf{Mixed Content:} Documents containing handwriting, printed text, stamps, signatures, and annotations require handling multiple modalities within single documents.
+
+\subsection{Long Document Reasoning}
+
+Processing long documents remains computationally and algorithmically challenging.
+
+\textbf{Context Length Limits:} Transformer-based models have quadratic complexity with sequence length, making long documents expensive to process.
+
+\textbf{Memory Constraints:} Storing attention matrices for long documents requires significant GPU memory.
+
+\textbf{Long-Range Dependencies:} Understanding relationships across distant parts of documents (e.g., referring back to earlier sections) is challenging for current models.
+
+\textbf{Multi-Page Documents:} Most benchmarks focus on single-page documents. Multi-page reasoning is essential for real-world applications but remains under-explored.
+
+\subsection{OCR Error Propagation}
+
+Even with improved OCR, errors still propagate through downstream processing.
+
+\textbf{Error Types:} Common OCR errors include: character substitutions, insertions, deletions, segmentation errors, and layout misattribution.
+
+\textbf{Cascading Effects:} In pipeline systems, OCR errors compound through layout analysis and information extraction stages.
+
+\textbf{Error Detection:} Methods to detect and correct OCR errors are limited, though recent LLM-based approaches show promise.
+
+\subsection{Benchmark Fragmentation and Evaluation Mismatch}
+
+The field suffers from fragmented benchmarks that make comparison difficult.
+
+\textbf{Different Metrics:} Different benchmarks use different evaluation metrics, making cross-benchmark comparison challenging.
+
+\textbf{Private Test Sets:} Some influential benchmarks have private test sets, limiting reproducibility.
+
+\textbf{Leaderboard Gaming:} Competition on public leaderboards can lead to overfitting specific benchmarks rather than generalizable solutions.
+
+\textbf{Domain Gaps:} Models optimized for specific benchmarks may not generalize to real-world documents outside the benchmark distribution.
+
+\subsection{Model Efficiency vs. Accuracy Trade-offs}
+
+State-of-the-art models often require significant computational resources.
+
+\textbf{Model Size:} Foundation models often contain billions of parameters, limiting deployment on edge devices and in resource-constrained environments.
+
+\textbf{Inference Speed:} High accuracy often comes at the cost of inference speed, problematic for real-time applications.
+
+\textbf{Knowledge Distillation:} Methods for compressing large models while preserving accuracy are active research areas.
+
+\endinput

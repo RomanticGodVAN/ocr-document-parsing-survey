@@ -1,0 +1,113 @@
+\section{Datasets and Benchmarks}
+\label{sec:datasets}
+
+The development of large-scale, well-annotated datasets has been crucial for advancing OCR and document parsing research. This section reviews the most influential benchmarks, organized by task type and characteristics.
+
+\subsection{Text Recognition Benchmarks}
+
+Text recognition datasets have evolved to include diverse fonts, scripts, and contextual variations.
+
+\begin{table}[htbp]
+\centering
+\caption{Representative Text Recognition Benchmarks}
+\resizebox{\linewidth}{!}{
+\begin{tabular}{lccccccl}
+\toprule
+Dataset & Year & Language & Images & Task Type & Annotation & Source & Notes\\
+\midrule
+IIIT5K & 2012 & English & 5,000 & STR & Word-level & Scene & Focused on online images\\
+SVT & 2010 & English & 647 & STR & Word-level & Scene & Street view text\\
+ICDAR 2013 & 2013 & Multi & 462 & STR & Word-level & Scene & Focused on constrained text\\
+ICDAR 2015 & 2015 & Multi & 1,500 & STR & Word-level & Scene & Incidental scene text\\
+COCO-Text & 2017 & Multi & 63,686 & STR & Word-level & Scene & Large-scale dataset\\
+Total-Text & 2017 & English & 3,155 & STR & Word-level & Scene & Curved text\\
+TextVQA & 2019 & English & 28,408 & STR+VQA & Word-level & Scene & Requires reasoning\\
+SROIE & 2019 & English & 1,000 & Receipt OCR & Word-level & Receipt & Key information extraction\\
+OCRBench & 2023 & Multi & 30,000+ & Comprehensive & Multi-level & Mixed & Multi-task benchmark\\
+\bottomrule
+\end{tabular}
+}
+\label{tab:text_recognition_datasets}
+\end{table}
+
+Recent benchmarks like OCRBench~\cite{liu2023ocrbench} provide comprehensive evaluation across multiple OCR tasks, including text recognition, scene text VQA, and document understanding. The benchmark includes both English and Chinese text, covering various domains such as scenes, documents, and receipts.
+
+\subsection{Document Understanding Benchmarks}
+
+Document understanding benchmarks have become increasingly sophisticated, moving beyond simple text extraction to include layout analysis, structure parsing, and question answering.
+
+\begin{table}[htbp]
+\centering
+\caption{Representative Document Understanding Benchmarks}
+\resizebox{\linewidth}{!}{
+\begin{tabular}{lcccccl}
+\toprule
+Dataset & Year & Documents & Languages & Tasks & Annotation & Publication\\
+\midrule
+DocVQA & 2021 & 50k+ & English & VQA & Word-level, QA & CVPR 2021\\
+VisualMRC & 2021 & 30k & English & MRC & Word-level & ACL 2021\\
+XFUND & 2022 & 1,093 & 7 languages & KIE & Form fields & CVPR 2022\\
+CORD & 2019 & 1,000 & English & KIE & Receipt fields & ICDAR 2019\\
+FUNSD & 2019 & 199 & English & KIE & Form fields & ICDAR 2019\\
+Sintel & 2020 & 1,600 & English & Layout & Region-level & CVPR 2020\\
+PubLayNet & 2020 & 350k & English & Layout & Region-level & NeurIPS 2020\\
+DocBank & 2020 & 500k & English & Layout & Token-level & ACM TOIS 2020\\
+\bottomrule
+\end{tabular}
+}
+\label{tab:document_understanding_datasets}
+\end{table}
+
+DocVQA~\cite{mathew2021docvqa} introduced the document visual question answering task, requiring models to answer natural language questions about document images. This dataset contains over 50,000 question-answer pairs on 12,000+ document images, representing a significant advance in document understanding evaluation.
+
+\subsection{Table Recognition Benchmarks}
+
+Table understanding remains a challenging task, with several specialized datasets.
+
+\begin{table}[htbp]
+\centering
+\caption{Table Recognition and Understanding Benchmarks}
+\resizebox{\linewidth}{!}{
+\begin{tabular}{lcccccl}
+\toprule
+Dataset & Year & Tables & Format & Tasks & Annotation & Notes\\
+\midrule
+ICDAR 2013 & 2013 & 150 & PDF & Detection & Bounding boxes & Early benchmark\\
+SciTSR & 2019 & 15,000 & PDF & Recognition & Structure & Scientific papers\\
+PubTables-1M & 2021 & 1M & PDF & Detection+Recognition & Full structure & Large-scale\\
+TableBank & 2020 & 417k & PDF & Detection+Recognition & Word-level & Large-scale\\
+TabFormer & 2020 & 900k & Mixed & Recognition & HTML & IBM research\\
+WikiTables & 2014 & 21k & Wikipedia & Recognition & HTML & Wikipedia tables\\
+\bottomrule
+\end{tabular}
+}
+\label{tab:table_datasets}
+\end{table}
+
+PubTables-1M~\cite{prasad2022pubtables1m} provides one million tables from scientific papers with detailed annotations for table detection, structure recognition, and functional analysis.
+
+\subsection{Comprehensive Document Parsing Benchmarks}
+
+Recent benchmarks aim to evaluate comprehensive document parsing in real-world scenarios.
+
+\begin{table}[htbp]
+\centering
+\caption{Comprehensive Document Parsing Benchmarks}
+\resizebox{\linewidth}{!}{
+\begin{tabular}{lcccccc}
+\toprule
+Benchmark & Year & Doc Types & Languages & Metrics & Year & Venue\\
+\midrule
+OmniDocBench & 2024 & 9 categories & En/Zh & End-to-end & 2024 & CVPR 2025\\
+Real5-OmniDoc & 2026 & 5 categories & En/Zh & Robust parsing & 2026 & arXiv\\
+DocBank & 2020 & Academic & English & Layout analysis & 2020 & ACM TOIS\\
+RVL-CDIP & 2014 & 400k & English & Classification & 2014 & ICPR\\
+\bottomrule
+\end{tabular}
+}
+\label{tab:comprehensive_benchmarks}
+\end{table}
+
+OmniDocBench~\cite{ouyang2024omnidocbench} represents a major advancement in document parsing benchmarks, providing high-quality annotations across nine document sources including academic papers, textbooks, financial reports, and manuals. The benchmark covers both English and Chinese documents and provides fine-grained annotations for text, tables, formulas, layout, and reading order.
+
+\endinput

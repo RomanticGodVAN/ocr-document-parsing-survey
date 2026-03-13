@@ -1,0 +1,66 @@
+\section{Multimodal and Foundation Model Trends}
+\label{sec:trends}
+
+The past three years have witnessed a paradigm shift toward multimodal and foundation model approaches in document understanding. This section analyzes the major trends shaping the field.
+
+\subsection{The Rise of Vision-Language Models for Documents}
+
+Large Vision-Language Models (VLMs) and Multimodal Large Language Models (MLLMs) have fundamentally changed the document understanding landscape. These models combine powerful visual encoders with large language models, enabling unprecedented capabilities.
+
+\textbf{Architecture Trends:} Modern document VLMs typically follow one of three architectures: (1) Cross-attention architectures that fuse visual and textual features through cross-modal attention; (2) Perceiver-based architectures that use learnable queries to extract relevant information from visual features; (3) Autoregressive architectures that generate text tokens while attending to visual features.
+
+\textbf{Instruction Tuning:} A significant trend is instruction tuning for document tasks. Models fine-tuned on instruction-response pairs for document tasks demonstrate strong zero-shot and few-shot capabilities. This includes adapting general VLMs (like GPT-4V and Claude Vision) to document understanding through prompt engineering and fine-tuning.
+
+\textbf{Emerging Capabilities:} Document VLMs exhibit remarkable emergent capabilities including: complex reasoning over document content, multi-page document understanding, cross-document reference resolution, and flexible output formats (JSON, tables, structured text).
+
+\subsection{Synthetic Data and Training Methodologies}
+
+The limited availability of annotated document data has driven innovation in synthetic data generation.
+
+\textbf{Data Generation Pipeline:} Recent methods use sophisticated pipelines to generate synthetic documents with accurate annotations. These include: (1) rendering engines that produce realistic document images from structured data; (2) font and layout sampling to ensure diversity; (3) augmentation pipelines that simulate real-world variations (blur, noise, occlusion).
+
+\textbf{Self-Training:} Semi-supervised and self-training approaches leverage unlabeled documents. Models pre-trained on synthetic data are fine-tuned on human-annotated real data, achieving better generalization.
+
+\textbf{Instruction Tuning Data:} Creating high-quality instruction tuning datasets for documents remains challenging. Recent work explores using LLMs to generate instruction-response pairs from document annotations.
+
+\subsection{Foundation Model Pre-Training Objectives}
+
+Document-specific pre-training objectives have evolved significantly:
+
+\begin{enumerate}
+    \item \textbf{Masked Image Modeling (MIM):} Following DiT, MIM has become standard, where random patches are masked and predicted during pre-training.
+    
+    \item \textbf{Text-Image Alignment:} Methods that align document text with corresponding image regions through contrastive or predictive objectives.
+    
+    \item \textbf{Layout-Aware Pre-training:} Objectives that incorporate layout information (bounding boxes, reading order) into pre-training.
+    
+    \item \textbf{Cross-Document Learning:} Pre-training on diverse document collections to learn generalizable representations.
+\end{enumerate}
+
+\subsection{Benchmark Construction and Evaluation}
+
+Recent benchmarks reflect the shift toward comprehensive evaluation:
+
+\begin{table}[htbp]
+\centering
+\caption{Research Trends Summary (2021-2026)}
+\resizebox{\linewidth}{!}{
+\begin{tabular}{lccc}
+\toprule
+Trend & Key Development & Impact & Timeline\\
+\midrule
+Transformer adoption & TrOCR, ViT-based STR & Improved accuracy on irregular text & 2021-2022\\
+Self-supervised pre-training & DiT, LayoutLMv3 & Better transfer learning & 2022-2023\\
+OCR-free models & Donut & Simplified pipelines & 2022-2023\\
+Vision-language models & GPT-4V, Claude Vision & Emergent reasoning & 2023-2024\\
+Compact high-performance & GLM-OCR, PaddleOCR-VL & Deployment feasibility & 2025-2026\\
+Comprehensive benchmarks & OmniDocBench & Standardized evaluation & 2024-2025\\
+\bottomrule
+\end{tabular}
+}
+\label{tab:trends_summary}
+\end{table}
+
+OmniDocBench introduced diverse document types, unified evaluation protocols, and both English and Chinese evaluations. This represents a shift from narrow, task-specific benchmarks to comprehensive evaluations that better reflect real-world performance.
+
+\endinput

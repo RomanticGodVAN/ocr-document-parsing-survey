@@ -1,0 +1,38 @@
+\section{Scope and Problem Formulation}
+\label{sec:scope}
+
+To provide a focused and meaningful survey, we first establish clear boundaries for the research areas covered and define the core problems addressed in this work.
+
+\subsection{Research Scope}
+
+This survey focuses on OCR and document parsing research published between 2021 and early 2026, a period that has witnessed dramatic advances in the field. We concentrate on the following research areas:
+
+\begin{enumerate}
+    \item \textbf{Text Recognition}: Methods for recognizing text from images, including scene text recognition (STR), printed text OCR, handwritten text recognition (HWR), and multilingual OCR systems.
+    
+    \item \textbf{Document Structure Analysis}: Tasks related to understanding document layout and structure, including layout analysis, reading order prediction, document element detection, and structure parsing.
+    
+    \item \textbf{Semantic Element Extraction}: Methods for extracting specific semantic elements from documents, including table recognition, formula recognition, chart understanding, and key information extraction (KIE).
+    
+    \item \textbf{End-to-End Document Understanding}: Unified approaches that process entire documents without explicit intermediate stages, including OCR-free methods and multimodal document understanding models.
+    
+    \item \textbf{Foundation Models for Documents}: Self-supervised and multimodal pre-trained models designed specifically for document images, as well as adaptations of large vision-language models to document tasks.
+\end{enumerate}
+
+We draw research material from the following sources: top-tier computer vision conferences (CVPR, ICCV, ECCV, NeurIPS, ICLR), natural language processing conferences (ACL, EMNLP, NAACL, AAAI, IJCAI), prestigious journals (IEEE TPAMI, IJCV, ACM TOIS, Pattern Recognition), and arXiv preprints from leading research groups.
+
+\subsection{Problem Formulation}
+
+We frame the document understanding pipeline as a hierarchical extraction process. Given an input document image $I$, the goal is to produce a structured output $O$ that may include:
+
+\begin{itemize}
+    \item \textbf{Text Content}: Transcribed text with character-level or word-level bounding boxes.
+    \item \textbf{Layout Structure}: Identified regions corresponding to paragraphs, columns, headers, footers, and other layout elements.
+    \item \textbf{Semantic Elements}: Extracted tables, formulas, figures, and key information fields.
+    \item \textbf{Semantic Relationships}: Reading order, parent-child relationships between elements, and cross-references.
+    \item \textbf{Question Answering}: For document understanding tasks, answers to natural language questions about document content.
+\end{itemize}
+
+Traditional pipeline approaches decompose this problem into sequential stages: preprocessing, text detection, text recognition, layout analysis, and structure parsing. Modern end-to-end approaches aim to jointly model these components or bypass explicit OCR altogether using multimodal models.
+
+\endinput
